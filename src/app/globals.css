@@ -2,25 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
+    --paper: 244 243 237;
+    --ink: 24 25 22;
+    --muted: 109 111 103;
+    --line: 222 221 212;
+    --surface: 255 255 255;
+    --surface-subtle: 239 238 231;
+    --inverse: 24 25 22;
+    --inverse-foreground: 244 243 237;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --paper: 26 26 46;
+    --ink: 224 224 224;
+    --muted: 158 158 180;
+    --line: 51 51 76;
+    --surface: 35 35 59;
+    --surface-subtle: 22 22 39;
+    --inverse: 16 16 32;
+    --inverse-foreground: 224 224 224;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-pulse text-inverse;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        rgb(var(--ink) / 0.055) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(var(--ink) / 0.055) 1px,
+        transparent 1px
+      );
+    background-size: 42px 42px;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
