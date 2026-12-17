@@ -55,3 +55,6 @@ src/
 - API Routes 统一放在 src/app/api/，使用 Route Handlers（不是旧版 API Routes）
 - 环境变量在 .env.local 中，不要提交到 Git
 - Prisma schema 修改后必须运行 migrate dev 和 generate
+
+## MCP 使用规则
+- 涉及到框架 API 语法时，自动使用 Context7 查询最新文档
