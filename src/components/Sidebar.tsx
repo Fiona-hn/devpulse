@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { NewsletterForm } from "@/components/features/NewsletterForm";
+
 const trending = [
   { title: "为什么你的 Zustand store 越来越难维护", category: "前端" },
   { title: "PostgreSQL 索引的代价，比你想的更贵", category: "数据库" },
@@ -97,26 +99,7 @@ export default function Sidebar() {
             精选深度文章与行业信号，只发有价值的内容。
           </p>
 
-          <form action="#newsletter" className="mt-5 space-y-2">
-            <label htmlFor="newsletter-email" className="sr-only">
-              邮箱地址
-            </label>
-            <input
-              id="newsletter-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              placeholder="you@example.com"
-              className="h-11 w-full rounded-xl border border-inverse-foreground/15 bg-inverse-foreground/10 px-3.5 text-sm text-inverse-foreground outline-none transition placeholder:text-inverse-foreground/45 focus:border-pulse focus:ring-2 focus:ring-pulse/20"
-            />
-            <button
-              type="submit"
-              className="h-11 w-full rounded-xl bg-pulse text-sm font-semibold text-inverse transition-colors hover:bg-inverse-foreground"
-            >
-              订阅 DevPulse
-            </button>
-          </form>
+          <NewsletterForm />
 
           <p className="mt-3 text-center font-mono text-[9px] tracking-[0.1em] text-inverse-foreground/50">
             每周四发送 · 随时退订
